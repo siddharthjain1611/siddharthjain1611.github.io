@@ -26,10 +26,10 @@
 <main id="main">
 <div class="wrap">
 <header class="case-hero"><a class="back-link" href="index.html#work">← Selected work</a>
-<p class="eyebrow blue">02 / AI AGENTS · IN DESIGN</p>
+<p class="eyebrow blue">02 / AI AGENTS · VOICE AGENT SHIPPED</p>
 <h1>Deciding which accounts<br>deserve a call, and which<br>need a human instead.</h1>
-<p class="lead">Account care does not scale linearly, so this is a coverage problem before it is an AI problem. I built the eligibility gate first and left the conversation downstream of it.</p>
-<div class="evidence-note"><strong>Status: in design, with a working prototype.</strong> This is a product design case drawn from working documents and prompt iterations. It is not a report of a deployed system, and no customer outcomes are attributed to it. The demo runs a deterministic policy against synthetic accounts.</div>
+<p class="lead">I led the launch of an AI voice account manager for Delhivery Local’s SME shippers and built the transcript evaluation framework we used to improve it.</p>
+<div class="evidence-note"><strong>Status: voice agent shipped.</strong> The launch and transcript evaluation results describe the voice agent. The interactive lab demonstrates a proposed reactivation policy on synthetic accounts.</div>
 <dl class="case-facts">
 <div>
 <dt>Context</dt>
@@ -37,15 +37,15 @@
 </div>
 <div>
 <dt>My role</dt>
-<dd>Framing, playbooks, agent behaviour</dd>
+<dd>Product launch, prompt design, evaluation</dd>
 </div>
 <div>
 <dt>Artifact</dt>
-<dd>Design case + policy prototype</dd>
+<dd>Voice agent + synthetic routing demo</dd>
 </div>
 <div>
-<dt>Success measure</dt>
-<dd>Incremental reorders vs holdout</dd>
+<dt>Launch scale</dt>
+<dd>1,000+ shippers reached daily</dd>
 </div>
 </dl>
 </header>
@@ -54,7 +54,7 @@
 </nav>
 <article class="article">
 <section id="ownership"><p class="eyebrow blue">In one minute</p><h2>When the population<br>grows faster than the team,<br>coverage changes shape.</h2>
-<div class="case-summary"><div><h3>The brief</h3><p>Figure out what AI can take off the account-management team without dropping the standard of care on the accounts that matter.</p></div><div><h3>My direction</h3><p>Lead with coverage, not call volume. Decide whether a conversation is worth having before choosing an agent or writing a word of it.</p></div><div><h3>What I actually did</h3><p>Wrote the intervention playbooks, defined what each objective is allowed to do, set the reactivation rules, and rewrote the onboarding conversation.</p></div><div><h3>Where it stands</h3><p>Working documents, two recorded design corrections, and a reproducible policy prototype with 34 passing checks. Deployment is not claimed.</p></div></div>
+<div class="case-summary"><div><h3>The brief</h3><p>Figure out what AI can take off the account-management team without dropping the standard of care on the accounts that matter.</p></div><div><h3>My direction</h3><p>Lead with coverage, not call volume. Decide whether a conversation is worth having before choosing an agent or writing a word of it.</p></div><div><h3>What I actually did</h3><p>Wrote intervention playbooks and the Eva and call-agent prompts. Tuned the prompts against real call recordings and built an evaluation framework for platform selection and iteration.</p></div><div><h3>Launch result</h3><p>Reached 1,000+ shippers daily. Captured shipping volume potential for new business shippers in six weeks at about ₹15 per shipper profiled.</p></div></div>
 <p><strong>Scope:</strong> I own the product framing and the agent behaviour design. Speech recognition, synthesis, and telephony are a partner's stack, and I do not claim them.</p></section>
 <section id="problem">
 <p class="eyebrow blue">The problem</p>
@@ -160,8 +160,10 @@
 </section>
 <section id="measurement">
 <p class="eyebrow blue">Evaluation</p>
-<h2>Proving the call<br>changed something</h2>
-<p>Most of the accounts I would call were going to reorder anyway. Report gross reorder rate and I take credit for the season. The design has to be able to separate the two before anyone is contacted.</p>
+<h2>Evaluating voice quality<br>and business impact</h2>
+<p>I built an LLM-as-judge framework with call-level rubrics, synthetic golden datasets, and blinded head-to-head transcript evaluations. The call quality score improved from <strong>66 to 87 out of 100</strong>. Volume capture per reached shipper increased <strong>24%</strong>, and the estimated value of captured shipping potential increased <strong>45%</strong>.</p>
+<p>I extended the framework to cover a read-only inbound support agent with ticketing and escalation guardrails.</p>
+<p>Each layer needs a separate measure. The quality score comes from transcript evaluations. Incremental reorders would require a randomised holdout.</p>
 <div class="table-wrap">
 <table>
 <thead>
@@ -180,7 +182,7 @@
 <tr>
 <td>Conversation</td>
 <td>Unsupported claims, repeated questions, extraction accuracy, handoff completion</td>
-<td>Whether the voice experience holds up. Not covered by this prototype</td>
+<td>How the voice agent scored on the call rubric in transcript evaluations</td>
 </tr>
 <tr>
 <td>Business</td>
@@ -195,14 +197,14 @@
 </tbody>
 </table>
 </div>
-<h3>Rollout, with exits</h3>
+<h3>Proposed reactivation rollout</h3>
 <ol>
 <li><strong>Offline.</strong> Gate, data freshness, and failure handling against agreed scenarios.</li>
 <li><strong>Human-assisted.</strong> KAMs review briefs and log rejection reasons. This validates the workflow. It is not proof of low risk.</li>
 <li><strong>Controlled pilot.</strong> One use case, one holdout, reliable contact state, escalation capacity that is actually staffed.</li>
 <li><strong>Expand.</strong> Only after incremental value and guardrails are reviewed. Autonomous dispatch stops on the first critical permission breach.</li>
 </ol>
-<p>No retention lift, model accuracy, or latency figure in this case comes from a production system.</p>
+<p>The four steps above describe the proposed rollout for reactivation.</p>
 </section>
 <section id="demo">
 <p class="eyebrow blue">The prototype</p>
