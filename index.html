@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Siddharth Jain — AI Product Manager | Bounded authority, real measurement</title>
 <meta name="description" content="I build AI systems where the authority to act lives in code the model can read but cannot change. Shipped a production MCP server end to end, launched an AI voice agent for SME account management, and scaled a marketplace from 0.5M to 4M users.">
 <meta name="theme-color" content="#15263e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://siddharthjain1611.github.io/">
+<meta property="og:title" content="Siddharth Jain — AI Product Manager">
+<meta property="og:description" content="Bounded-authority AI systems, a production MCP server, an AI voice account manager reaching 1,000+ shippers daily, and marketplace scale from 0.5M to 4M MAUs.">
+<meta property="og:image" content="https://siddharthjain1611.github.io/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Siddharth Jain — AI Product Manager">
+<meta name="twitter:description" content="Bounded-authority AI systems, a production MCP server, an AI voice account manager reaching 1,000+ shippers daily, and marketplace scale from 0.5M to 4M MAUs.">
+<meta name="twitter:image" content="https://siddharthjain1611.github.io/assets/og-card.png">
 <link rel="stylesheet" href="portfolio.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
@@ -13,42 +27,46 @@
 .hero-box { min-width: 0; }
 .terminal {
   --t-bg: #0d1424; --t-bar: #15203a; --border: #26324b;
-  --text: #e6ebf5; --text2: #b3bfd4; --text3: #7c8aa5;
+  --text: #e6ebf5; --text2: #b3bfd4; --text3: #91a0ba;
   --accent: #8fb0ff; --green: #4ade80;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   background: var(--t-bg); border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
   font-family: var(--font-mono); color: var(--text2);
   box-shadow: 0 20px 60px rgba(21,38,62,0.18);
-  animation: term-in 0.6s ease 0.2s both;
+  animation: term-in 0.35s ease;
 }
 .terminal-header { display: flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1rem; background: var(--t-bar); border-bottom: 1px solid var(--border); }
 .terminal-dot { width: 10px; height: 10px; border-radius: 50%; }
 .terminal-dot.red { background: #ff5f56; }
 .terminal-dot.amber { background: #ffbd2e; }
 .terminal-dot.green { background: #27c93f; }
-.terminal-title { font-size: 0.68rem; color: var(--text3); letter-spacing: 0.04em; margin-left: 0.5rem; }
+.terminal-title { font-size: 0.75rem; color: var(--text3); letter-spacing: 0.04em; margin-left: 0.5rem; }
 .terminal-body { padding: 1.1rem 1.25rem; height: 360px; overflow-y: auto; cursor: text; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
 .terminal-line { font-size: 0.78rem; line-height: 1.7; white-space: pre-wrap; word-break: break-word; color: var(--text2); animation: fade-line 0.3s ease; }
 .terminal-line .prompt, .terminal-prompt { color: var(--green); }
 .terminal-line .cmd { color: var(--text); }
 .terminal-line .output { color: var(--text2); }
-.terminal-input-line { align-items: center; gap: 0.6rem; margin-top: 0.4rem; }
+.terminal-case-link { color: var(--accent); text-decoration: none; display: inline-block; padding: 2px 0; transition: color 0.16s ease; }
+.terminal-case-link:hover, .terminal-case-link:focus-visible { text-decoration: underline; color: #b7cdff; }
+.terminal-input-line { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.4rem; }
 .terminal-prompt { font-size: 0.78rem; }
-.terminal-input { background: none; border: none; outline: none; padding: 0; font-family: var(--font-mono); font-size: 0.78rem; color: var(--text); flex: 1; min-width: 0; caret-color: var(--accent); }
+.terminal-input { background: none; border: none; padding: 0; font-family: var(--font-mono); font-size: 0.78rem; color: var(--text); flex: 1; min-width: 0; caret-color: var(--accent); }
+.terminal-input:focus { outline: none; }
+.terminal-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
 .terminal-input::placeholder { color: var(--text3); }
-.terminal-typing { display: inline-block; width: 7px; height: 14px; background: var(--accent); animation: term-blink 1s step-end infinite; vertical-align: text-bottom; margin-left: 1px; }
-.terminal-commands-hint { padding: 0.6rem 1rem; border-top: 1px solid var(--border); display: flex; gap: 0.5rem 1rem; flex-wrap: wrap; background: var(--t-bar); }
-.terminal-cmd-hint { font-size: 0.64rem; color: var(--text3); }
-.terminal-cmd-hint kbd { font-family: var(--font-mono); color: var(--accent); border: 1px solid rgba(143,176,255,0.3); padding: 0.1rem 0.4rem; border-radius: 3px; background: rgba(143,176,255,0.08); cursor: pointer; }
-.terminal-cmd-hint kbd:hover { background: rgba(143,176,255,0.18); }
+.terminal-status { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.terminal-commands-hint { padding: 0.65rem 1rem; border-top: 1px solid var(--border); display: flex; gap: 0.45rem 0.9rem; flex-wrap: wrap; background: var(--t-bar); }
+.terminal-cmd-hint { font-size: 0.75rem; color: var(--text3); display: inline-flex; align-items: center; gap: 0.35rem; }
+.terminal-hint-btn { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); border: 1px solid rgba(143,176,255,0.35); padding: 0.3rem 0.55rem; min-height: 34px; border-radius: 3px; background: rgba(143,176,255,0.08); cursor: pointer; transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease; }
+.terminal-hint-btn:hover { background: rgba(143,176,255,0.2); border-color: rgba(143,176,255,0.65); color: #dce7ff; }
 @keyframes term-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes fade-line { from { opacity: 0; } to { opacity: 1; } }
-@keyframes term-blink { 50% { opacity: 0; } }
 @media (max-width: 640px) {
   .terminal-body { height: 300px; padding: 1rem; }
-  .terminal-line, .terminal-input, .terminal-prompt { font-size: 0.72rem; }
+  .terminal-line, .terminal-input, .terminal-prompt { font-size: 0.75rem; }
+  .terminal-hint-btn { min-height: 44px; padding: 0.45rem 0.65rem; }
 }
-@media (prefers-reduced-motion: reduce) { .terminal, .terminal-line, .terminal-typing { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .terminal, .terminal-line { animation: none; } }
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GBDFFX2MFE"></script>
@@ -63,7 +81,7 @@
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap nav"><a class="brand" href="index.html">Siddharth Jain<span>AI PRODUCT</span></a>
-<nav class="nav-links" aria-label="Main navigation"><a href="index.html#work">Work</a><a href="growth-kam-lab.html">Decision lab</a><a class="desktop-link" href="index.html#scale">About</a><a class="nav-contact" href="mailto:siddharthjain1611@gmail.com">Let’s talk ↗</a>
+<nav class="nav-links" aria-label="Main navigation"><a href="index.html#work">Work</a><a href="growth-kam-lab.html">Decision lab</a><a href="resume.html">Resume</a><a class="desktop-link" href="index.html#scale">About</a><a class="nav-contact" href="mailto:siddharthjain1611@gmail.com">Let’s talk ↗</a>
 </nav>
 </div>
 </header>
@@ -72,19 +90,14 @@
 <section class="hero" aria-labelledby="hero-title">
 <div class="hero-copy">
 <p class="eyebrow blue">Siddharth Jain / AI Product Manager</p>
-<h1 id="hero-title">The hard part of an AI product<br>isn’t the model.<br><em>It’s deciding what<br>the model is allowed to do.</em>
-</h1>
-<p class="intro">I build AI systems where the authority to act lives in code the model can read but cannot change. I shipped a production MCP server and launched an AI voice account manager for SME shippers. I also scaled Delhivery Direct from 0.5M to 4M monthly active users.</p>
-<p class="intro">The other half of the job is proving it worked: designing the measurement before launch, and throwing out my own analysis when it does not hold up.</p>
-<div class="actions"><a class="button" href="#work">See the work <span aria-hidden="true">↓</span></a><a class="button secondary" href="growth-kam-lab.html">Try the decision lab ↗</a>
-</div>
-<p class="hero-note">Agent systems <span aria-hidden="true">/</span> Applied AI <span aria-hidden="true">/</span> Marketplace scale</p>
-
+<h1 id="hero-title">I build AI agents with <em>clear limits.</em></h1>
+<p class="intro">At Delhivery, I shipped a production MCP server and launched an AI voice account manager that reaches 1,000+ SME shippers daily.</p>
+<div class="actions"><a class="button" href="#work">See the work <span aria-hidden="true">↓</span></a><a class="button secondary" href="growth-kam-lab.html">Try the decision lab ↗</a></div>
 </div>
 <div class="hero-box">
 <div class="terminal" id="terminal-mode">
 <div class="terminal-header">
-<div style="display:flex;gap:4px;"><div class="terminal-dot red"></div><div class="terminal-dot amber"></div><div class="terminal-dot green"></div></div>
+<div style="display:flex;gap:4px;" aria-hidden="true"><div class="terminal-dot red"></div><div class="terminal-dot amber"></div><div class="terminal-dot green"></div></div>
 <span class="terminal-title">sj@pm — ~/portfolio — zsh</span>
 </div>
 <div class="terminal-body" id="terminal-body">
@@ -92,20 +105,20 @@
 <div class="terminal-line"><span class="output">Siddharth Jain · AI Product Manager · Agent systems</span></div>
 <div class="terminal-line"><span class="output">Production MCP server · 0.5M → 4M MAUs · ₹300 Cr annualized revenue</span></div>
 <div class="terminal-line"><span class="output">4.5 yrs shipping at marketplace scale · Bengaluru, open to relocate</span></div>
-<div class="terminal-line" style="margin-top:0.3rem;"><span class="prompt">$ </span><span class="cmd" id="typed-command"></span><span class="terminal-typing" id="typing-cursor"></span></div>
 <div id="terminal-output-area"></div>
-<div class="terminal-input-line" id="terminal-input-line" style="display:none;">
+<div id="terminal-status" class="terminal-status" role="status" aria-atomic="true"></div>
+<div class="terminal-input-line">
 <span class="terminal-prompt">$</span>
-<input type="text" class="terminal-input" id="terminal-input" placeholder="Type a command…" spellcheck="false">
+<input type="text" class="terminal-input" id="terminal-input" aria-label="Terminal command input" placeholder="Type a command…" spellcheck="false">
 </div>
 </div>
 <div class="terminal-commands-hint">
-<span class="terminal-cmd-hint"><kbd>stats</kbd> Key metrics</span>
-<span class="terminal-cmd-hint"><kbd>cases</kbd> Case studies</span>
-<span class="terminal-cmd-hint"><kbd>mcp</kbd> Shipped AI</span>
-<span class="terminal-cmd-hint"><kbd>philosophy</kbd> How I think</span>
-<span class="terminal-cmd-hint"><kbd>contact</kbd> Get in touch</span>
-<span class="terminal-cmd-hint"><kbd>help</kbd> All commands</span>
+<span class="terminal-cmd-hint"><button type="button" class="terminal-hint-btn">stats</button> Key metrics</span>
+<span class="terminal-cmd-hint"><button type="button" class="terminal-hint-btn">cases</button> Case studies</span>
+<span class="terminal-cmd-hint"><button type="button" class="terminal-hint-btn">mcp</button> Shipped AI</span>
+<span class="terminal-cmd-hint"><button type="button" class="terminal-hint-btn">philosophy</button> How I think</span>
+<span class="terminal-cmd-hint"><button type="button" class="terminal-hint-btn">contact</button> Get in touch</span>
+<span class="terminal-cmd-hint"><button type="button" class="terminal-hint-btn">help</button> All commands</span>
 </div>
 </div>
 </div>
@@ -297,22 +310,18 @@
 <script>
 // ─── ENHANCED TERMINAL ───
 (function() {
-  const typedCmdEl = document.getElementById('typed-command');
-  const cursorEl = document.getElementById('typing-cursor');
   const outputArea = document.getElementById('terminal-output-area');
-  const inputLine = document.getElementById('terminal-input-line');
+  const status = document.getElementById('terminal-status');
   const input = document.getElementById('terminal-input');
   const terminalBody = document.getElementById('terminal-body');
   const scrollToEnd = () => { if (terminalBody) terminalBody.scrollTop = terminalBody.scrollHeight; };
-  if (!typedCmdEl || !outputArea) return;
 
   // ── Session Storage ──
-  const SESSION_KEY = 'sj_terminal_session';
+  const SESSION_KEY = 'sj_terminal_session_v2';
   function saveState() {
     try {
       sessionStorage.setItem(SESSION_KEY, JSON.stringify({
-        terminalHtml: outputArea.innerHTML,
-        typedCmd: typedCmdEl.textContent
+        terminalHtml: outputArea.innerHTML
       }));
     } catch(e) {}
   }
@@ -335,7 +344,6 @@
       { type: 'stat', name: 'Annualized revenue', val: '₹300 Cr', note: 'hyperlocal delivery' },
       { type: 'stat', name: 'Checkout test', val: '+14% conversion', note: '₹8 Cr (~$1M) per quarter' },
       { type: 'stat', name: 'P80 pickup', val: '15 min', note: 'from 24 min, 99.9% uptime' },
-      { type: 'stat', name: 'Zero-dispatch', val: '−18%', note: 'via geofenced matching' },
       { type: 'stat', name: 'Orders/day', val: '60,000', note: 'level reached' }
     ],
     cases: [
@@ -399,29 +407,23 @@
   };
 
   // Show a line in the output area
-  function addLine(category, lineData) {
+  function renderLine(lineData) {
     const div = document.createElement('div');
     div.className = 'terminal-line';
 
     if (lineData.type === 'sep') {
       div.textContent = `─ ${lineData.text} ───────────────────────────`;
       div.style.color = 'var(--text3)';
-      div.style.fontSize = '0.7rem';
+      div.style.fontSize = '0.75rem';
     } else if (lineData.type === 'link') {
       const linkUrl = caseLinks[lineData.num]?.url;
-      const span = document.createElement('span');
-      span.textContent = `  ${lineData.num}  ${lineData.label}`;
-      span.style.color = 'var(--accent)';
-      span.style.cursor = 'pointer';
-      span.style.display = 'block';
-      span.addEventListener('mouseenter', () => span.style.textDecoration = 'underline');
-      span.addEventListener('mouseleave', () => span.style.textDecoration = 'none');
-      span.addEventListener('click', () => {
-        if (linkUrl) { saveState(); if (typeof gtag !== 'undefined') gtag('event', 'case_study_open', { case: linkUrl, method: 'link_click' }); window.location.href = linkUrl; }
-      });
-      div.appendChild(span);
+      const anchor = document.createElement('a');
+      anchor.className = 'terminal-case-link';
+      anchor.href = linkUrl || '#work';
+      anchor.textContent = `  ${lineData.num}  ${lineData.label}`;
+      div.appendChild(anchor);
     } else if (lineData.type === 'stat') {
-      div.innerHTML = `  <span style="color:var(--text)">${lineData.name}</span> <span style="color:var(--accent)">${lineData.val}</span>  <span style="color:var(--text3);font-size:0.65rem">(${lineData.note})</span>`;
+      div.innerHTML = `  <span style="color:var(--text)">${lineData.name}</span> <span style="color:var(--accent)">${lineData.val}</span>  <span style="color:var(--text3);font-size:0.75rem">(${lineData.note})</span>`;
     } else if (lineData.type === 'row') {
       div.innerHTML = `  <span style="color:var(--text)">${lineData.label}</span>  · ${lineData.val}`;
     } else if (lineData.type === 'cmd') {
@@ -430,26 +432,13 @@
       div.textContent = lineData.text;
     }
 
-    outputArea.appendChild(div);
-    scrollToEnd();
-  }
-
-  function addResponse(category, lines) {
-    if (!lines) {
-      const fail = document.createElement('div');
-      fail.className = 'terminal-line';
-      fail.innerHTML = `Unknown command. Type <span style="color:var(--accent)">help</span> for available commands.`;
-      outputArea.appendChild(fail);
-      return;
-    }
-    lines.forEach((line, idx) => {
-      setTimeout(() => addLine(category, line), idx * 25);
-    });
+    return div;
   }
 
   // Handle a command from any input
   function handleCommand(cmd, sourceOutput) {
     if (!cmd) return;
+    status.textContent = '';
     const echo = document.createElement('div');
     echo.className = 'terminal-line';
     echo.innerHTML = '<span class="prompt">$ </span><span class="cmd"></span>';
@@ -484,99 +473,36 @@
       return;
     }
 
-    const resp = responses[cmd];
-    if (resp) {
-      setTimeout(() => {
-        resp.forEach((line, idx) => {
-          setTimeout(() => {
-            const div = document.createElement('div');
-            div.className = 'terminal-line';
-            if (line.type === 'sep') {
-              div.textContent = `─ ${line.text} ───────────────────────────`;
-              div.style.color = 'var(--text3)'; div.style.fontSize = '0.7rem';
-            } else if (line.type === 'link') {
-              const linkUrl = caseLinks[line.num]?.url;
-              const span = document.createElement('span');
-              span.textContent = `  ${line.num}  ${line.label}`;
-              span.style.color = 'var(--accent)'; span.style.cursor = 'pointer';
-              span.addEventListener('mouseenter', () => span.style.textDecoration = 'underline');
-              span.addEventListener('mouseleave', () => span.style.textDecoration = 'none');
-              span.addEventListener('click', () => {
-                if (linkUrl) { saveState(); if (typeof gtag !== 'undefined') gtag('event', 'case_study_open', { case: linkUrl, method: 'link_click' }); window.location.href = linkUrl; }
-              });
-              div.appendChild(span);
-            } else if (line.type === 'stat') {
-              div.innerHTML = `  <span style="color:var(--text)">${line.name}</span> <span style="color:var(--accent)">${line.val}</span>  <span style="color:var(--text3);font-size:0.65rem">(${line.note})</span>`;
-            } else if (line.type === 'row') {
-              div.innerHTML = `  <span style="color:var(--text)">${line.label}</span>  · ${line.val}`;
-            } else if (line.type === 'cmd') {
-              div.innerHTML = `  <span style="color:var(--green)">${line.name}</span>    ${line.desc}`;
-            } else {
-              div.textContent = line.text;
-            }
-            sourceOutput.appendChild(div);
-            scrollToEnd();
-          }, idx * 25);
-        });
-      }, 100);
-    } else {
-      const fail = document.createElement('div');
-      fail.className = 'terminal-line';
-      fail.innerHTML = `Unknown command. Type <span style="color:var(--accent)">help</span> for available commands.`;
-      sourceOutput.appendChild(fail);
-    }
+    const response = Object.hasOwn(responses, cmd) ? responses[cmd] : [
+      { type: 'text', text: 'Unknown command. Type help for available commands.' }
+    ];
+    const lines = response.map(renderLine);
+    sourceOutput.append(...lines);
+    status.textContent = `${cmd}. ${lines
+      .filter((_, index) => response[index].type !== 'sep')
+      .map(line => line.textContent.trim())
+      .join('. ')}`;
+    scrollToEnd();
+    saveState();
   }
 
-  // Restore from session or auto-type
   const savedState = loadState();
-  if (savedState && savedState.terminalHtml) {
-    outputArea.innerHTML = savedState.terminalHtml;
-    typedCmdEl.textContent = savedState.typedCmd || '';
-    cursorEl.style.display = 'none';
-    if (inputLine) { inputLine.style.display = 'flex'; if (input) input.focus({ preventScroll: true }); }
-  } else {
-    // Auto-type first command
-    const firstCmd = 'help';
-    let i = 0;
-    const typeInterval = setInterval(() => {
-      if (i < firstCmd.length) {
-        typedCmdEl.textContent += firstCmd[i];
-        i++;
-      } else {
-        clearInterval(typeInterval);
-        setTimeout(() => {
-          cursorEl.style.display = 'none';
-          const resp = responses[firstCmd];
-          if (resp) {
-            resp.forEach((line, idx) => {
-              setTimeout(() => addLine(firstCmd, line), idx * 25);
-            });
-          }
-          setTimeout(() => {
-            if (inputLine) { inputLine.style.display = 'flex'; if (input) input.focus({ preventScroll: true }); }
-          }, 600);
-        }, 300);
-      }
-    }, 100);
-  }
+  if (savedState?.terminalHtml) outputArea.innerHTML = savedState.terminalHtml;
 
-  if (input) {
-    input.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        handleCommand(input.value.trim().toLowerCase(), outputArea);
-        input.value = '';
-        setTimeout(() => { scrollToEnd(); saveState(); }, 150);
-      }
-    });
-    terminalBody?.addEventListener('click', () => input.focus({ preventScroll: true }));
-    document.querySelectorAll('.terminal-cmd-hint kbd').forEach(k => {
-      k.addEventListener('click', () => {
-        if (inputLine.style.display === 'none') return;
-        handleCommand(k.textContent.trim(), outputArea);
-        setTimeout(() => { scrollToEnd(); saveState(); }, 150);
-      });
-    });
-  }
+  outputArea.addEventListener('click', (event) => {
+    const link = event.target.closest('.terminal-case-link');
+    if (link && typeof gtag !== 'undefined') {
+      gtag('event', 'case_study_open', { case: link.getAttribute('href'), method: 'link_click' });
+    }
+  });
+  input.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') return;
+    handleCommand(input.value.trim().toLowerCase(), outputArea);
+    input.value = '';
+  });
+  document.querySelectorAll('.terminal-hint-btn').forEach(button => {
+    button.addEventListener('click', () => handleCommand(button.textContent.trim(), outputArea));
+  });
 
   window.terminal = { handleCommand, caseLinks, responses };
 })();
